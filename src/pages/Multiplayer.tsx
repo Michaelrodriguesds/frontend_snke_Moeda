@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Navigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Users, Zap } from "lucide-react";
@@ -77,10 +77,7 @@ export default function Multiplayer() {
     }
   }
 
-  if (!jogador) {
-    navigate("/");
-    return null;
-  }
+  if (!jogador) return <Navigate to="/" replace />;
 
   return (
     <div className="mx-auto flex max-w-2xl flex-col gap-6 px-4 py-6">

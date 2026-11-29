@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate, Navigate } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Users, Coins, Percent, Apple, KeyRound, Trophy } from "lucide-react";
@@ -37,10 +37,7 @@ export default function Sala() {
     }
   }, [sala?.status, sala?.jogadores, jogador?.id]);
 
-  if (!jogador) {
-    navigate("/");
-    return null;
-  }
+  if (!jogador) return <Navigate to="/" replace />;
   if (isLoading || !sala) return <div className="p-8 text-center text-slate-500">Carregando sala…</div>;
 
   const euNaSala = sala.jogadores.find((j) => j.jogador_id === jogador.id);

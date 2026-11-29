@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { Navigate } from "react-router-dom";
 import { toast } from "sonner";
 import { GameCanvas } from "@/components/game/GameCanvas";
 import { useJogadorAtual } from "@/hooks/useJogador";
@@ -6,13 +6,9 @@ import type { ResultadoFinal } from "@/components/game/motor";
 
 export default function Solo() {
   const { data: jogador, isLoading } = useJogadorAtual();
-  const navigate = useNavigate();
 
   if (isLoading) return null;
-  if (!jogador) {
-    navigate("/");
-    return null;
-  }
+  if (!jogador) return <Navigate to="/" replace />;
 
   function aoFinalizar(resultado: ResultadoFinal) {
     if (resultado.vivoNoFim) {

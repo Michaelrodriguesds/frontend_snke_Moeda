@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Navigate } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Wallet, History, ShoppingCart, KeyRound, LogOut, Send } from "lucide-react";
@@ -51,10 +51,7 @@ export default function Perfil() {
     queryFn: () => apiGet<ConfigPublica>("/api/config"),
   });
 
-  if (!jogador) {
-    navigate("/");
-    return null;
-  }
+  if (!jogador) return <Navigate to="/" replace />;
 
   const resgatePendente = meusResgates?.some((r) => r.status === "pendente");
   const semSaldo = jogador.saldo_fichas <= 0;
