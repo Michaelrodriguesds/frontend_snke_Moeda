@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  /* Obsidian — nunca preto puro */
+  --color-obsidian-950: #0a0e12;
+  --color-obsidian-900: #0d1218;
+  --color-obsidian-800: #121922;
+  --color-obsidian-700: #1a232f;
+
+  /* Verde esmeralda — principal */
+  --color-esmeralda-300: #6ff5cf;
+  --color-esmeralda-400: #10e0a0;
+  --color-esmeralda-500: #0dbf88;
+  --color-esmeralda-600: #0a9c6f;
+
+  /* Ciano elétrico — secundário */
+  --color-ciano-300: #7de6ff;
+  --color-ciano-400: #22d3ee;
+  --color-ciano-500: #06b6d4;
+
+  /* Dourado — valores/prêmios/alertas */
+  --color-dourado-300: #ffe29a;
+  --color-dourado-400: #ffd166;
+  --color-dourado-500: #f2b705;
+
+  /* Vermelho — perigo/eliminação/recusa */
+  --color-perigo-400: #ff5d73;
+  --color-perigo-500: #e8354f;
+
+  --font-arcade: "Rajdhani", "Chakra Petch", "Segoe UI", sans-serif;
+  --font-display: "Orbitron", "Rajdhani", sans-serif;
+}
+
+@font-face {
+  font-family: "Rajdhani";
+  src: local("Rajdhani");
+  font-weight: 400 700;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background-color: var(--color-obsidian-950);
+  background-image:
+    radial-gradient(circle at 15% 0%, rgba(16, 224, 160, 0.06), transparent 45%),
+    radial-gradient(circle at 85% 15%, rgba(34, 211, 238, 0.06), transparent 40%),
+    linear-gradient(180deg, #0a0e12 0%, #0d1218 100%);
+  color: #e6f2ee;
+  font-family: var(--font-arcade);
+  min-height: 100vh;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
+}
+
+.vidro {
+  background: rgba(18, 25, 34, 0.55);
+  border: 1px solid rgba(16, 224, 160, 0.15);
+  backdrop-filter: blur(14px);
+}
+
+.brilho-esmeralda {
+  box-shadow: 0 0 30px -8px rgba(16, 224, 160, 0.45);
+}
+
+.brilho-ciano {
+  box-shadow: 0 0 30px -8px rgba(34, 211, 238, 0.45);
+}
+
+.brilho-dourado {
+  box-shadow: 0 0 30px -8px rgba(255, 209, 102, 0.45);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(16, 224, 160, 0.25);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
